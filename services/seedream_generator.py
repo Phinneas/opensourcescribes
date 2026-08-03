@@ -8,6 +8,7 @@ Replaces: minimax_integration.py, Gemini image generation calls
 
 import json
 import os
+import random
 import time
 import hashlib
 import requests
@@ -26,6 +27,16 @@ class SeedreamGenerator:
     POLL_INTERVAL = 15
     MAX_POLL_ATTEMPTS = 20
 
+    # Per-call prompt variation tokens — ensures fresh, distinct art each run
+    VARIATIONS = [
+        "wide orbital camera drift, teal-dominant palette",
+        "top-down isometric grid perspective, violet accents",
+        "extreme depth of field, cyan rim lighting",
+        "slow diagonal light sweep, magenta highlights",
+        "dense particle field foreground, indigo backdrop",
+        "minimal sparse node constellation, electric blue haze",
+    ]
+
     def __init__(self, config: Optional[Dict] = None):
         if config is None:
             with open('config.json', 'r') as f:
@@ -35,8 +46,9 @@ class SeedreamGenerator:
 
         ws = self.config.get('wavespeed', {})
         self.api_key = ws.get('api_key')
-        if not self.api_key:
-            raise ValueError("wavespeed.api_key not found in config.json")
+        self.enabled = bool(self.api_key)
+        if not self.enabled:
+            print("  Seedream: no wavespeed.api_key — background generation disabled")
 
         api_base = ws.get('api_base', 'https://api.wavespeed.ai/api/v3')
         self.model = ws.get('seedream_model', 'bytedance/seedream-v5.0-lite')
@@ -76,7 +88,7 @@ class SeedreamGenerator:
         cache_key = self._get_cache_key(project)
         return self.output_dir / f"{cache_key}_seedream.png"
     
-    def _build_prompt(self, project: Dict) -> str:
+    def _build_prompt(self, project: Dict, variation: str = "") -> str:
         """
         Build a cinematic prompt for Seedream 5.
         
@@ -107,7 +119,10 @@ class SeedreamGenerator:
             "Pure abstract digital art only. No text, no logos, no UI. "
             "Cinematic 4K quality."
         )
-        
+
+        if variation:
+            prompt = f"{prompt} {variation}."
+
         return prompt
     
     def _submit_generation_request(self, prompt: str) -> Dict:
@@ -177,10 +192,12 @@ class SeedreamGenerator:
         """
         response = requests.get(image_url, stream=True)
         response.raise_for_status()
-        
-        with open(output_path, 'wb') as f:
+
+        tmp_path = output_path.with_suffix('.tmp')
+        with open(tmp_path, 'wb') as f:
             for chunk in response.iter_content(chunk_size=8192):
                 f.write(chunk)
+        os.replace(tmp_path, output_path)
     
     def generate(self, project: Dict, force_refresh: bool = False) -> Path:
         """
@@ -193,6 +210,9 @@ class SeedreamGenerator:
         Returns:
             Path to generated/cached image
         """
+        if not self.enabled:
+            raise RuntimeError("SeedreamGenerator is disabled (no wavespeed.api_key)")
+
         cache_path = self._get_cache_path(project)
         
         # Check cache
@@ -204,8 +224,8 @@ class SeedreamGenerator:
         print(f"  Generating Seedream 5 image for {project.get('name', 'Unknown')}...")
         
         try:
-            # Build prompt
-            prompt = self._build_prompt(project)
+            # Build prompt with a per-call variation so every run yields fresh art
+            prompt = self._build_prompt(project, random.choice(self.VARIATIONS))
             
             # Submit request
             print("  Submitting to Seedream 5 API...")

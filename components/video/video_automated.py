@@ -73,6 +73,17 @@ Path(SHORTS_FOLDER).mkdir(exist_ok=True)
 
 MAX_DEEP_DIVES = 3  # Limit deep dives per roundup (Set to 0 to disable)
 
+
+def _cover_crop(img, W: int, H: int):
+    """Resize to cover WxH and center-crop. Used for Seedream background art."""
+    scale = max(W / img.width, H / img.height)
+    img = img.resize((int(img.width * scale) + 1, int(img.height * scale) + 1),
+                     _PILImage.LANCZOS)
+    left = (img.width - W) // 2
+    top = (img.height - H) // 2
+    return img.crop((left, top, left + W, top + H))
+
+
 class VideoSuiteAutomated:
     """Creates both longform and short videos automatically"""
     
@@ -305,7 +316,7 @@ class VideoSuiteAutomated:
 
     # ── PIL / FFmpeg renderers (main video rendering) ─────────
 
-    def _render_title_card_image(self, project: dict) -> Path:
+    def _render_title_card_image(self, project: dict, bg_path: str = None) -> Path:
         """Generate a 1920x1080 codestream-aesthetic title card PNG via PIL."""
         from PIL import Image, ImageDraw, ImageFont
         import textwrap
@@ -318,19 +329,26 @@ class VideoSuiteAutomated:
         GRAY  = (136, 153, 170)
         GOLD  = (255, 215, 0)
 
-        img  = Image.new('RGB', (W, H), BG)
+        use_art = bool(bg_path) and os.path.exists(str(bg_path))
+        if use_art:
+            art = _cover_crop(Image.open(str(bg_path)).convert('RGB'), W, H)
+            # 55% black scrim so drawn text stays readable
+            img = Image.blend(art, Image.new('RGB', (W, H), (0, 0, 0)), 0.55)
+        else:
+            img = Image.new('RGB', (W, H), BG)
         draw = ImageDraw.Draw(img)
 
-        # Subtle grid
-        grid = (*TEAL, 15)
-        overlay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
-        od = ImageDraw.Draw(overlay)
-        for x in range(0, W, 60):
-            od.line([(x, 0), (x, H)], fill=grid, width=1)
-        for y in range(0, H, 60):
-            od.line([(0, y), (W, y)], fill=grid, width=1)
-        img.paste(Image.alpha_composite(img.convert('RGBA'), overlay).convert('RGB'))
-        draw = ImageDraw.Draw(img)
+        # Subtle grid (flat background only — noisy over art)
+        if not use_art:
+            grid = (*TEAL, 15)
+            overlay = Image.new('RGBA', (W, H), (0, 0, 0, 0))
+            od = ImageDraw.Draw(overlay)
+            for x in range(0, W, 60):
+                od.line([(x, 0), (x, H)], fill=grid, width=1)
+            for y in range(0, H, 60):
+                od.line([(0, y), (W, y)], fill=grid, width=1)
+            img.paste(Image.alpha_composite(img.convert('RGBA'), overlay).convert('RGB'))
+            draw = ImageDraw.Draw(img)
 
         # Top bar
         draw.rectangle([(0, 0), (W, 3)], fill=TEAL)

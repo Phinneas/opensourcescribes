@@ -27,7 +27,36 @@ def test_prompt_variation():
     check("prompt includes variation token", "wide orbital camera drift" in p1)
     check("different variation -> different prompt", p1 != p2)
 
+import os
+from PIL import Image
+
+STUB = Path(__file__).parent / "stub_bg.png"
+
+def make_stub():
+    if not STUB.exists():
+        Image.new('RGB', (1920, 1080), (200, 30, 30)).save(STUB)
+
+def test_title_card_uses_bg():
+    from components.video.video_automated import VideoSuiteAutomated
+    make_stub()
+    suite = VideoSuiteAutomated()
+    flat_project = {
+        "id": "test_bg_flat", "name": "test/bg", "description": "demo project",
+        "stars": 1200, "forks": 45, "language": "Python", "topics": ["ai"],
+    }
+    art_project = {
+        "id": "test_bg_art", "name": "test/bg", "description": "demo project",
+        "stars": 1200, "forks": 45, "language": "Python", "topics": ["ai"],
+    }
+    flat = suite._render_title_card_image(flat_project)
+    art = suite._render_title_card_image(art_project, str(STUB))
+    check("title card files exist", flat.exists() and art.exists())
+    h1 = hashlib.md5(flat.read_bytes()).hexdigest()
+    h2 = hashlib.md5(art.read_bytes()).hexdigest()
+    check("title card with bg differs from flat", h1 != h2)
+
 if __name__ == "__main__":
     test_disabled_without_key()
     test_prompt_variation()
+    test_title_card_uses_bg()
     print(f"\n{len(PASS)} checks passed")

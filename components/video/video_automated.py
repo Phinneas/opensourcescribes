@@ -438,7 +438,8 @@ class VideoSuiteAutomated:
         return out
 
     def _render_github_scroll_ffmpeg(self, screenshot_path: str,
-                                      output_path: Path, duration: float = 38.0):
+                                      output_path: Path, duration: float = 38.0,
+                                      bg_path: str = None):
         """
         Zoom in (2s) → scroll top-to-bottom (duration-4s) → zoom out (2s).
         Generates frames with Pillow and pipes to FFmpeg.
@@ -465,6 +466,12 @@ class VideoSuiteAutomated:
         scaled_h = int(sh * (W / sw))
         src = src.resize((W, scaled_h), Image.LANCZOS)
         max_scroll = min(MAX_SCROLL_PX, max(0, scaled_h - H))
+
+        # Optional Seedream art as base frame (darkened 40%), visible during zoom phases
+        bg_frame = None
+        if bg_path and os.path.exists(str(bg_path)):
+            art = _cover_crop(Image.open(str(bg_path)).convert('RGB'), W, H)
+            bg_frame = Image.blend(art, Image.new('RGB', (W, H), (0, 0, 0)), 0.4)
 
         cmd = [
             'ffmpeg', '-y',
@@ -496,7 +503,7 @@ class VideoSuiteAutomated:
                     scale    = 1.0 - (1.0 - MIN_SCALE) * t
                     scroll_y = max_scroll
 
-                frame = Image.new('RGB', (W, H), BG)
+                frame = bg_frame.copy() if bg_frame is not None else Image.new('RGB', (W, H), BG)
                 if scale >= 0.999:
                     cy = min(scroll_y, max(0, scaled_h - H))
                     frame.paste(src.crop((0, cy, W, cy + H)), (0, 0))

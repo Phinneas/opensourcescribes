@@ -55,8 +55,25 @@ def test_title_card_uses_bg():
     h2 = hashlib.md5(art.read_bytes()).hexdigest()
     check("title card with bg differs from flat", h1 != h2)
 
+def test_scroll_uses_bg():
+    from components.video.video_automated import VideoSuiteAutomated, OUTPUT_FOLDER
+    make_stub()
+    suite = VideoSuiteAutomated()
+    out_flat = Path(OUTPUT_FOLDER) / "test_scroll_flat.mp4"
+    out_bg = Path(OUTPUT_FOLDER) / "test_scroll_bg.mp4"
+    # duration=1.0 renders only the zoom-in phase (30 frames) — background visible
+    suite._render_github_scroll_ffmpeg(str(STUB), out_flat, duration=1.0)
+    suite._render_github_scroll_ffmpeg(str(STUB), out_bg, duration=1.0, bg_path=str(STUB))
+    check("scroll mp4s exist and non-trivial",
+          out_flat.exists() and out_flat.stat().st_size > 1000
+          and out_bg.exists() and out_bg.stat().st_size > 1000)
+    h1 = hashlib.md5(out_flat.read_bytes()).hexdigest()
+    h2 = hashlib.md5(out_bg.read_bytes()).hexdigest()
+    check("scroll with bg differs from flat", h1 != h2)
+
 if __name__ == "__main__":
     test_disabled_without_key()
     test_prompt_variation()
     test_title_card_uses_bg()
+    test_scroll_uses_bg()
     print(f"\n{len(PASS)} checks passed")

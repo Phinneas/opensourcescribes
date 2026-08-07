@@ -27,7 +27,10 @@ def re_render_video_only():
     # Create video suite instance
     suite = VideoSuiteAutomated()
     suite.projects = projects
-    
+
+    # Fresh Seedream backgrounds so this re-render is visibly different
+    suite._generate_backgrounds()
+
     # Skip audio generation and screenshot capture
     # Just re-render the video assembly
     print("\n🎬 Re-rendering video segments only...")
@@ -40,7 +43,7 @@ def re_render_video_only():
             continue
         
         print(f"\n📹 Rendering segment {i+1}/{len(projects)}: {project['name']}")
-        suite._render_segment_ffmpeg(project, i, audio_path)
+        suite._render_segment_ffmpeg(project, i, audio_path, force=True)
     
     # Assemble the full video
     print("\n🎬 Assembling final video...")

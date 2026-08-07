@@ -91,7 +91,12 @@ class VideoSuiteAutomated:
         self.projects = []
         self.shorts_selection = []
         self.deep_dive_selection = []
-        self.seedream_generator = SeedreamGenerator()
+        try:
+            self.seedream_generator = SeedreamGenerator()
+        except Exception as e:
+            print(f"  Seedream init failed: {e} — backgrounds disabled")
+            self.seedream_generator = None
+        self._fresh_backgrounds = False
         self.video_settings = CONFIG.get('video_settings', {})
         
     def load_projects(self):
@@ -608,7 +613,8 @@ class VideoSuiteAutomated:
             print(f"  ⚠️  Failed to create fallback screenshot: {e}")
             return None
 
-    def _render_segment_ffmpeg(self, project: dict, i: int, audio_path: str) -> Path:
+    def _render_segment_ffmpeg(self, project: dict, i: int, audio_path: str,
+                               force: bool = False) -> Path:
         """Render one project segment: title card (4s) + scroll (matched to audio)."""
         FPS             = 30
         title_dur       = 4
@@ -620,16 +626,19 @@ class VideoSuiteAutomated:
         
         pid             = project['id']
         
-        # Check cache for existing segment (performance optimization)
+        # Check cache for existing segment (skipped when backgrounds were
+        # regenerated this run or when the caller forces a re-render)
         cache_key = f"{pid}_seg_{int(audio_dur)}s"
         cached_path = Path(OUTPUT_FOLDER) / f"seg_{i:03d}.mp4"
         
-        if cached_path.exists() and cached_path.stat().st_size > 100000:  # More than 100KB
+        if (not force and not self._fresh_backgrounds
+                and cached_path.exists() and cached_path.stat().st_size > 100000):
             print(f"  ♻️  Using cached segment: {cached_path.name}")
             return cached_path
 
         print(f"  🖼️  Title card...")
-        title_card = self._render_title_card_image(project)
+        bg_path = project.get('bg_image')
+        title_card = self._render_title_card_image(project, bg_path)
 
         title_mp4 = Path(OUTPUT_FOLDER) / f"tmp_{pid}_title.mp4"
         subprocess.run([
@@ -654,7 +663,12 @@ class VideoSuiteAutomated:
             file_size = os.path.getsize(screenshot)
             print(f"      Size: {file_size} bytes ({file_size//1024}KB)")
             print(f"  📜 Scroll animation ({scroll_dur}s) using screenshot...")
-            self._render_github_scroll_ffmpeg(screenshot, scroll_mp4, duration=scroll_dur)
+            self._render_github_scroll_ffmpeg(screenshot, scroll_mp4,
+                                              duration=scroll_dur, bg_path=bg_path)
+        elif bg_path and os.path.exists(str(bg_path)):
+            # No screenshot — pan/zoom across the Seedream art itself
+            print(f"  🎨 No screenshot — animating Seedream background ({scroll_dur}s)...")
+            self._render_github_scroll_ffmpeg(str(bg_path), scroll_mp4, duration=scroll_dur)
         else:
             print(f"  ⚠️  No screenshot available — creating fallback...")
             fallback_path = self._create_fallback_screenshot(project)
@@ -1355,11 +1369,37 @@ class VideoSuiteAutomated:
             str(output_path),
         ], check=True, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE)
 
+    def _generate_backgrounds(self):
+        """Generate one fresh Seedream background per project for this run.
+
+        Sets project['bg_image'] to a path string, or None on failure
+        (segment then renders with the flat background). Never raises.
+        Skips if already called this run (avoids duplicate API calls when
+        re_render_video_only.py calls this then assemble_longform_video).
+        """
+        if self._fresh_backgrounds:
+            return  # Already generated this run
+        if not self.seedream_generator or not self.seedream_generator.enabled:
+            print("  Seedream disabled — using flat backgrounds")
+            return
+        self._fresh_backgrounds = True
+        for project in self.projects:
+            try:
+                path = self.seedream_generator.generate(project, force_refresh=True)
+                project['bg_image'] = str(path)
+                print(f"  🎨 Background ready: {project.get('name', '?')}")
+            except Exception as e:
+                print(f"  ⚠️  Seedream failed for {project.get('name', '?')}: {e} — flat background")
+                project['bg_image'] = None
+
     def assemble_longform_video(self):
         """Assemble full longform video using FFmpeg + PIL."""
         from components.graphics.branding import create_outro_card
 
         print(f"\n🎬 Assembling Longform Video...")
+
+        # Fresh Seedream backgrounds for this run (sets project['bg_image'])
+        self._generate_backgrounds()
 
         outro_path = create_outro_card(CONFIG)
         segment_files = []

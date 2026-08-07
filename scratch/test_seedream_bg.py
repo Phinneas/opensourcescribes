@@ -71,9 +71,41 @@ def test_scroll_uses_bg():
     h2 = hashlib.md5(out_bg.read_bytes()).hexdigest()
     check("scroll with bg differs from flat", h1 != h2)
 
+import subprocess as _sp
+
+def test_segment_cache_bypass():
+    from components.video.video_automated import VideoSuiteAutomated, OUTPUT_FOLDER
+    make_stub()
+    # 2s of silence so the segment renders fast (8s minimum duration)
+    silence = Path(OUTPUT_FOLDER) / "test_silence.mp3"
+    if not silence.exists():
+        _sp.run(["ffmpeg", "-y", "-f", "lavfi", "-i", "anullsrc=r=24000:cl=mono",
+                 "-t", "2", str(silence)],
+                check=True, stdout=_sp.DEVNULL, stderr=_sp.DEVNULL)
+
+    suite = VideoSuiteAutomated()
+    project = {
+        "id": "test_cache", "name": "test/cache", "description": "d",
+        "stars": 1, "forks": 0, "language": "Python", "topics": [],
+        "screenshot_path": str(STUB), "bg_image": None,
+    }
+    fake = Path(OUTPUT_FOLDER) / "seg_099.mp4"
+    fake.write_bytes(b"\0" * 200_000)
+
+    # Cache hit: returns the fake without rendering
+    got = suite._render_segment_ffmpeg(project, 99, str(silence))
+    check("segment cache hit when not forced",
+          got == fake and fake.read_bytes()[:4] == b"\0\0\0\0")
+
+    # force=True: bypasses cache, actually renders (overwrites fake with real mp4)
+    got = suite._render_segment_ffmpeg(project, 99, str(silence), force=True)
+    check("force=True bypasses segment cache and renders",
+          got == fake and fake.read_bytes()[:4] != b"\0\0\0\0")
+
 if __name__ == "__main__":
     test_disabled_without_key()
     test_prompt_variation()
     test_title_card_uses_bg()
     test_scroll_uses_bg()
+    test_segment_cache_bypass()
     print(f"\n{len(PASS)} checks passed")

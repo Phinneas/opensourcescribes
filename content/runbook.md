@@ -16,7 +16,7 @@ exa_discovery.py
                 → video_automated.py
                     → Seedream 5 (background images per segment)
                     → MiniMax TTS (narration audio)
-                    → Remotion (segment + transition video rendering)
+                    → FFmpeg + Pillow (segment + transition video rendering)
                     → FFmpeg (video assembly)
                     → generate_medium_post.py
                     → generate_newsletter.py
@@ -139,31 +139,13 @@ The model slug in config must match WaveSpeed's actual available models. `seedre
 
 ---
 
-## Remotion Rendering
+## Video Rendering
 
-Remotion renders each segment, transition, and the intro scene.
-
-### Critical constraints
-1. **`cwd` is `remotion_video/`** — all Remotion commands run from there.
-2. **Output paths must be absolute** — relative paths resolve against `remotion_video/`, not the project root.
-3. **Asset files must be in `remotion_video/public/`** — Remotion's `staticFile()` does not accept absolute paths. Images are copied there before each render.
-4. **Composition ID must match exactly** — available compositions: `Main`, `IntroScene`, `SegmentScene`, `TransitionScene`, `OverlayGenerator`, `TransitionGenerator`.
-
-### Entry point
-```
-src/index.ts  (relative to remotion_video/ cwd)
-```
-Not `remotion_video/src/index.ts` — that path doubles the directory.
+Video segments, transitions, and the intro scene are rendered by `video_automated.py` using FFmpeg (subprocess) and Pillow (image compositing). Title cards and scroll animations are generated as PNG frames, piped to FFmpeg for encoding. Seedream background art is composited under text with a readability scrim.
 
 ---
 
 ## Common Errors and Fixes
-
-### `staticFile() does not support absolute paths`
-Remotion received an absolute file path in props. The render pipeline now copies images to `remotion_video/public/` and passes only the filename.
-
-### `Could not find composition with ID remotion_video/src/index.ts`
-The entry point path was doubled. Remotion interpreted the path as a composition ID. Fix: use `src/index.ts` as entry point, not `remotion_video/src/index.ts`.
 
 ### `model not found` (Seedream 400)
 The model slug in `config.json > wavespeed.seedream_model` doesn't exist on WaveSpeed. Run the models curl to find the correct name.

@@ -117,5 +117,24 @@
       "timestamp": "2026-06-30T21:47:33.041959"
     },
     "timestamp": "2026-06-30T21:47:33.041966"
+  },
+  "lirantal/automcp": {
+    "data": {
+      "owner": "lirantal",
+      "repo": "automcp",
+      "stars": 6,
+      "forks": 2,
+      "language": "TypeScript",
+      "description": "AutoMCP scaffolds your Model Context Protocol config from package.json deps",
+      "topics": [
+        "agentic-ai",
+        "agents",
+        "ai",
+        "artificial-intelligence"
+      ],
+      "url": "https://github.com/lirantal/automcp",
+      "timestamp": "2026-08-27T20:18:14.213302"
+    },
+    "timestamp": "2026-08-27T20:18:14.213305"
   }
 }

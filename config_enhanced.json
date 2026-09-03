@@ -42,8 +42,8 @@
         "enhanced_voice_id": "drew",
         "use_hume": true
     },
-    "elevenlabs": {
-        "api_key": "YOUR_ELEVENLABS_API_KEY_HERE"
+    "wavespeed": {
+        "api_key": "wsk_live_ohkcKtkvn7PWv-yl-gx_90jRzNko6yYmYpxQMcsDsKw"
     },
     "openai": {
         "api_key": "YOUR_OPENAI_API_KEY_HERE"

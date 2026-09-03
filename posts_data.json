@@ -1,104 +1,104 @@
 [
     {
-        "id": "yhirose_docs_gen",
-        "name": "docs-gen",
-        "github_url": "https://github.com/yhirose/docs-gen",
-        "script_text": "# docs-gen Video Script\n\ndocs-gen is a Rust-based static site generator built specifically for Markdown documentation. It requires zero dependencies and generates fully functional sites directly from your Markdown files\u2014no plugins, runtime overhead, or additional tools needed.\n\nThe engine includes built-in dark and light themes, live-reload development server, syntax highlighting, and client-side full-text search. It supports multiple languages with proper SEO handling through canonical URLs, hreflang tags, and automatic sitemap generation.\n\nInstallation is straightforward via Cargo. Simply write your documentation in Markdown, configure your site settings in TOML, and deploy the generated static files. It's designed for teams building technical documentation at scale."
+        "id": "vanflux_viking_sim_web",
+        "name": "viking-sim-web",
+        "github_url": "https://github.com/vanflux/viking-sim-web",
+        "script_text": "viking-sim-web is a JavaScript-based project that viking simulator web. Simulador da viking CPU utilizando React.js Monaco-Editor. Esta implementa o tem o objetivo de fazer algumas melhorias como por exemplo o editor de c digo, na implementa o original um editor de texto simples, j nesta, foi utilizado o monaco-editor que possui syntax highlight e outras ferrame This project focuses on assembly, simulator, viking, providing developers with specialized tools and capabilities in these areas. Built with JavaScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate viking-sim-web into their workflows to solve complex technical challenges more efficiently. Check out viking-sim-web if you're working in this space."
     },
     {
-        "id": "mgks_docmd",
-        "name": "docmd",
-        "github_url": "https://github.com/mgks/docmd",
-        "script_text": "# docmd \u2013 Production Documentation from Markdown\n\ndocmd converts Markdown files into production-ready documentation sites in seconds. Zero configuration required. Just run `npx @docmd/core dev` in any folder with Markdown, and you get a fully functional documentation site at localhost 3000.\n\nThe architecture strips away unnecessary complexity. No React overhead, no bloat\u2014purely content-focused. It handles multi-version support, semantic search indexing, and localization automatically. Built AI-native, it integrates seamlessly with agent workflows through extensible skills.\n\nDevelopers use docmd when they need fast, maintainable documentation that stays synchronized with their codebase without framework friction."
+        "id": "chinmayshringi_microfish_en",
+        "name": "MicroFish-En",
+        "github_url": "https://github.com/ChinmayShringi/MicroFish-En",
+        "script_text": "MicroFish-En is a Python-based project that english translation of mirofish (github.com 666ghj mirofish) - a concise and universal swarm intelligence engine for predicting everything.. A Simple and Universal Swarm Intelligence Engine, Predicting Anything MiroFish is a next-generation AI prediction engine powered by multi-agent technology. By extracting seed information from the real world (such as breaking news, policy drafts, or financial signals), it automatically constructs a h This project focuses on ai, flask, javascript, knowledge-graph, llm, providing developers with specialized tools and capabilities in these areas. Built with Python, it leverages the language's strengths to deliver reliable performance. Developers can integrate MicroFish-En into their workflows to solve complex technical challenges more efficiently. Check out MicroFish-En if you're working in this space."
     },
     {
-        "id": "zensical_zensical",
-        "name": "zensical",
-        "github_url": "https://github.com/zensical/zensical",
-        "script_text": "# zensical \u2013 Modern Static Site Generator\n\nzensical is a static site generator built by the Material for MkDocs team. Write documentation in Markdown and deploy searchable, professional sites in minutes. The platform supports over 60 languages, responsive design across all devices, and extensive customization options.\n\nWith eight active contributors and recent momentum across pull requests and issue tracking, zensical demonstrates solid development velocity. Developers can leverage Docker integration, PyPI distribution, and a growing Discord community for support. The tool handles Open Source and commercial projects efficiently.\n\nPerfect for teams needing fast, searchable documentation without complexity."
+        "id": "jgauffin_ts_language_mcp",
+        "name": "ts-language-mcp",
+        "github_url": "https://github.com/jgauffin/ts-language-mcp",
+        "script_text": "ts-language-mcp is a TypeScript-based project that typescript mcp server for coding agents to reduce token usage and more accurate coding. . A TypeScript code intelligence server for AI coding agents via MCP (Model Context Protocol). AI coding agents working with TypeScript treat code as text reading entire files, grepping for patterns, guessing at types. ts-language-mcp exposes TypeScript's own compiler intelligence through MCP tools Built with TypeScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate ts-language-mcp into their workflows to solve complex technical challenges more efficiently. Check out ts-language-mcp if you're working in this space."
     },
     {
-        "id": "taurgis_luma_docs",
-        "name": "luma-docs",
-        "github_url": "https://github.com/taurgis/luma-docs",
-        "script_text": "# luma-docs Video Script\n\nluma-docs is a documentation platform built on React 19, MDX, Vite SSG, and Tailwind CSS. It generates routes automatically from your markdown files, includes built-in full-text search, and handles GitHub Pages deployment seamlessly\u2014including subfolder detection for forked repositories.\n\nThe platform pre-renders all HTML at build time, supports versioned documentation snapshots, and includes production-grade SEO features like canonical tags and JSON-LD structured data. Setup takes ninety seconds. Drop MDX files into your content folder and get a fast, searchable documentation site with zero configuration overhead.\n\nPerfect for teams needing hosted documentation on GitHub Pages."
+        "id": "anthropics_anthropic_sdk_typescript",
+        "name": "anthropic-sdk-typescript",
+        "github_url": "https://github.com/anthropics/anthropic-sdk-typescript",
+        "script_text": "anthropic-sdk-typescript is a TypeScript-based project that access to anthropic's safety-first language model apis in typescript. npm install anthropic-ai sdk import Anthropic from ' anthropic-ai sdk' const client new Anthropic( apiKey process.env 'ANTHROPIC API KEY' , This is the default and can be omitted const message await client.messages.create( max tokens 1024, messages role 'user', content 'Hello, Cla Built with TypeScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate anthropic-sdk-typescript into their workflows to build high-performance APIs and backend services. Check out anthropic-sdk-typescript if you're working in this space."
     },
     {
-        "id": "hopsoft_docfu",
-        "name": "docfu",
-        "github_url": "https://github.com/hopsoft/docfu",
-        "script_text": "# DocFu Video Script\n\nDocFu transforms existing markdown directly into production-ready documentation sites with a single CLI command. No configuration required. Just run `npx docfu build` on your markdown directory and get a fully functional static site with built-in search, dark mode, responsive design, and breadcrumb navigation.\n\nThe tool supports multiple markdown formats\u2014standard Markdown, MDX, and Markdoc\u2014all working seamlessly together. Components integrate zero-config, themes are customizable, and live preview with watch mode enables instant feedback during authoring.\n\nDocFu targets technical writers and product teams needing feature-complete documentation without maintaining complex build systems or JavaScript dependencies. Deploy the static output anywhere."
+        "id": "logicstamp_logicstamp_mcp",
+        "name": "logicstamp-mcp",
+        "github_url": "https://github.com/LogicStamp/logicstamp-mcp",
+        "script_text": "logicstamp-mcp is a TypeScript-based project that mcp server for logicstamp - exposing deterministic architectural context to ai assistants.. Example workflow stamp context --strict-watch generates context bundles that MCP-powered assistants use to explain component architecture (ThemeContext shown here). Prerequisites Quick Start Usage Example Tool Reference Startup Ritual Documentation Troubleshooting Development Architecture Requireme This project focuses on code-analysis, developer-tools, mcp, model-context-protocol, protocol, providing developers with specialized tools and capabilities in these areas. Built with TypeScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate logicstamp-mcp into their workflows to solve complex technical challenges more efficiently. Check out logicstamp-mcp if you're working in this space."
     },
     {
-        "id": "riligar_solutions_documentation",
-        "name": "documentation",
-        "github_url": "https://github.com/riligar-solutions/documentation",
-        "script_text": "# Documentation - Video Script\n\ndocumentation transforms Markdown files into production-ready documentation sites in minutes. The static site generator handles the heavy lifting automatically: responsive layouts, built-in search, syntax highlighting, and SEO optimization all ship out of the box. Development workflow includes hot-reload for real-time editing, and the CLI keeps setup minimal. From initialization to deployment, documentation reduces typical documentation creation time from 4-8 hours to under an hour. The generator produces fast, secure static output with modern themes and full accessibility support. It's purpose-built for technical teams needing professional documentation without configuration overhead."
+        "id": "openyak_yakdb",
+        "name": "yakDB",
+        "github_url": "https://github.com/openyak/yakdb",
+        "script_text": "yakDB is a Python-based project that ai native file db. YakDB turns any file code, PDF, DOCX, PPTX, XLSX, CSV, images into instantly-searchable plain text through HTTP endpoints and MCP tools. Built for LLM agents that need to read, search, and discover files without writing parsing scripts. pip install yakdb Core (REST API server, P This project focuses on ai, ai-agents, database, filesystem, providing developers with specialized tools and capabilities in these areas. Built with Python, it leverages the language's strengths to deliver reliable performance. Developers can integrate yakDB into their workflows to solve complex technical challenges more efficiently. Check out yakDB if you're working in this space."
     },
     {
-        "id": "barttc_microdocs",
-        "name": "microdocs",
-        "github_url": "https://github.com/bartTC/microdocs",
-        "script_text": "# microdocs Video Script\n\nMicrodocs transforms Markdown files into self-contained HTML documentation sites with zero configuration. Point it at your README and CHANGELOG, and get a single-page app with automatic table of contents, syntax highlighting, and dark mode support. The tool embeds all styles directly into the output\u2014only tocbot loads from CDN. Features include responsive design, Pygments code highlighting for both light and dark themes, and tab-based navigation between sections. Built with Tailwind CSS and Alpine.js, microdocs generates beautiful documentation instantly without setup overhead. Use this when you need professional-looking docs generated directly from your existing Markdown files."
+        "id": "google_gemini_genai_processors",
+        "name": "genai-processors",
+        "github_url": "https://github.com/google-gemini/genai-processors",
+        "script_text": "genai-processors is a Python-based project that genai processors is a lightweight python library that enables efficient, parallel content processing.. Build Modular, Asynchronous, and Composable AI Pipelines for Generative AI. GenAI Processors is a lightweight Python library that enables efficient, parallel content processing. It addresses the fragmentation of LLM APIs through three core pillars 1. Unified Content Model A single, consistent rep This project focuses on agent, ai, asyncio, gemini, genai, providing developers with specialized tools and capabilities in these areas. Built with Python, it leverages the language's strengths to deliver reliable performance. Developers can integrate genai-processors into their workflows to solve complex technical challenges more efficiently. Check out genai-processors if you're working in this space."
     },
     {
-        "id": "posit_dev_great_docs",
-        "name": "great-docs",
-        "github_url": "https://github.com/posit-dev/great-docs",
-        "script_text": "# great-docs: Engineering-Focused Video Script\n\ngreat-docs automates Python package documentation generation. Feed it your source code, and it auto-discovers your public API, detects docstring formats, and builds a structured reference site\u2014all in one command.\n\nThe implementation scales from minimal configuration to deep customization. Developers get immediate results without boilerplate, while maintaining control over styling and content organization. Recent activity shows three active contributors collaborating on pull requests and issue resolution, indicating steady development momentum.\n\nThe tool handles docstring parsing intelligently, generates type-aware reference pages, and outputs production-ready HTML. Use great-docs to transform scattered docstrings into a complete, navigable documentation site."
+        "id": "caviraoss_openmemory",
+        "name": "OpenMemory",
+        "github_url": "https://github.com/caviraoss/openmemory",
+        "script_text": "OpenMemory is a TypeScript-based project that local persistent memory store for llm applications including claude desktop, github copilot, codex, antigravity, etc.. Expect breaking changes and potential bugs. you re looking for developers, social media volunteers, designers, content creators, community helpers, and more. If you d like to contribute and be part of what you re building, you d love to have you! Interested? Reach out at nullure cavira.app Real lon This project focuses on ai, ai-agents, ai-infrastructure, ai-memory, artificial-intelligence, providing developers with specialized tools and capabilities in these areas. Built with TypeScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate OpenMemory into their workflows to solve complex technical challenges more efficiently. Check out OpenMemory if you're working in this space."
     },
     {
-        "id": "ratpi_studio_markdown_doc",
-        "name": "markdown-doc",
-        "github_url": "https://github.com/ratpi-studio/markdown-doc",
-        "script_text": "# markdown-doc Video Script\n\nmarkdown-doc is a markdown-fed documentation generator that transforms markdown files into interactive HTML sites. It handles syntax highlighting, frontmatter metadata, and full-text search out of the box. The tool supports custom theming through a straightforward configuration file, GitHub integration for edit links, and SEO optimization including sitemaps and Open Graph tags.\n\nWith active development momentum, the project recently processed pull requests and improvements. Developers can initialize projects instantly, watch files during development, and serve locally on custom ports. It's built for teams needing fast, maintainable documentation without complex build pipelines."
+        "id": "viking_gps_viking",
+        "name": "viking",
+        "github_url": "https://github.com/viking-gps/viking",
+        "script_text": "viking is a C-based project that viking is a free open source program to manage gps data (inc gpx, fit, tcx and kml files). you can import and plot tracks, routes and waypoints, show openstreetmaps (osm), bing aerial and other maps, generate mapnik maps, geotag images, make new tracks, routes and waypoints, see real-time gps position, etc. it is written mostly in c with gtk. Viking is a free open source program to manage GPS data. You can import, plot and create tracks, routes and waypoints, show OSM and other maps, generate maps (using Mapnik), see real-time GPS position, Geotag Images, control items, upload download OSM Traces and more. It is written mainly in C with This project focuses on c, fit, gps, gps-position, gpx, providing developers with specialized tools and capabilities in these areas. Built with C, it leverages the language's strengths to deliver reliable performance. Developers can integrate viking into their workflows to manage and process data more effectively. Check out viking if you're working in this space."
     },
     {
-        "id": "properdocs_properdocs",
-        "name": "properdocs",
-        "github_url": "https://github.com/ProperDocs/properdocs",
-        "script_text": "# ProperDocs Video Script\n\nproperdocs is a static site generator for project documentation that converts Markdown files into deployable HTML. Built as a maintained fork of MkDocs, it functions as a drop-in replacement while actively addressing bugs and adding incremental features.\n\nConfiguration happens through a simple YAML file specifying documentation structure, themes, and plugins. The tool supports extensibility via custom themes, plugins, and Python-Markdown extensions available in its catalog.\n\nDeployment works with any basic web server, including GitHub Pages. Developers use properdocs to transform source documentation into production-ready static sites without external dependencies."
+        "id": "lytics_dev_agent",
+        "name": "dev-agent",
+        "github_url": "https://github.com/lytics/dev-agent",
+        "script_text": "dev-agent is a TypeScript-based project that dev agent is a repository-aware context provider that helps ai tools like claude code understand codebases more deeply without having to process the entire repository. by providing relevant context, dev-agent reduces hallucinations, improves the accuracy of ai responses, and optimizes token usage.. Local semantic code search for Cursor and Claude Code via MCP. dev-agent indexes your codebase and provides 9 MCP tools to AI assistants. Instead of AI tools grepping through files, they can ask conceptual questions like \"where do you handle authentication?\" dev search Semantic code search by meani This project focuses on agent, ai, claude-code, codeanalysis, codemapper, providing developers with specialized tools and capabilities in these areas. Built with TypeScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate dev-agent into their workflows to solve complex technical challenges more efficiently. Check out dev-agent if you're working in this space."
     },
     {
-        "id": "joachimhs_docs_md",
-        "name": "docs-md",
-        "github_url": "https://github.com/joachimhs/docs-md",
-        "script_text": "# docs-md Video Script\n\ndocs-md is a documentation system that lives directly in your Git repository. Write architectural decision records, specifications, guides, and runbooks as Markdown files with YAML frontmatter, then browse and manage them through a web UI or CLI.\n\nThe system requires no database or external hosting\u2014just Markdown files versioned with Git. docs-md includes eight structured document types, each with predefined templates and lifecycle statuses. Users get dual-mode editing, full-text search with field-specific queries, and complete Git history tracking per document. An API layer enables AI agents to read and write documentation using simple file conventions.\n\nPerfect for teams keeping documentation synchronized with their codebase."
+        "id": "larsderidder_contextio",
+        "name": "contextio",
+        "github_url": "https://github.com/larsderidder/contextio",
+        "script_text": "contextio is a TypeScript-based project that transparent proxy between ai tools and llm apis. logging, redaction, and capture.. A local proxy that sits between your AI coding tools and the LLM APIs they call. Logs every request and response, optionally strips PII and secrets before anything leaves your machine. you built this because you get nervous sending data you don't see to LLMs. Now at least you know if they are gossiping abou Built with TypeScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate contextio into their workflows to build high-performance APIs and backend services. Check out contextio if you're working in this space."
     },
     {
-        "id": "mkdocs_ng_mkdocs",
-        "name": "mkdocs",
-        "github_url": "https://github.com/mkdocs-ng/mkdocs",
-        "script_text": "# MkDocs Video Script\n\nmkdocs is a fast, lightweight static site generator built for project documentation. You write content in Markdown, configure it with a single YAML file, and deploy anywhere static files are served. The maintained fork adds Python 3.13 and 3.14 support, restores live reload during development, and improves link validation. With active development momentum and extensible architecture through themes and plugins, mkdocs streamlines documentation workflows for developers managing technical projects at scale."
+        "id": "richardhruby_browser_brawl",
+        "name": "browser-brawl",
+        "github_url": "https://github.com/RichardHruby/browser-brawl",
+        "script_text": "browser-brawl is a TypeScript-based project an open-source tool available on GitHub. Train browser agents like GANs by making them fight. One AI agent (the attacker) tries to complete a task on a real webpage. Another AI agent (the defender) tries to block it with JavaScript injections. They compete in real time inside a cloud browser. Every match produces rich, structured trainin Built with TypeScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate browser-brawl into their workflows to solve complex technical challenges more efficiently. Check out browser-brawl if you're working in this space."
     },
     {
-        "id": "rabinarayanpatra_docs_generator",
-        "name": "docs-generator",
-        "github_url": "https://github.com/rabinarayanpatra/docs-generator",
-        "script_text": "# docs-generator Video Script\n\ndocs-generator is a documentation platform built on Next.js 16 and TypeScript that transforms markdown files into fast, searchable documentation sites. The tool handles MDX rendering, enabling developers to embed React components directly within documentation. Key technical features include client-side full-text search via FlexSearch, syntax highlighting through Shiki, and KaTeX math rendering. The architecture leverages Turbopack for optimized build performance and includes automatic navigation generation, responsive design, and SEO capabilities like sitemaps and RSS feeds. Use docs-generator to quickly publish professional documentation with minimal configuration overhead."
+        "id": "swe_agent_mini_swe_agent",
+        "name": "mini-swe-agent",
+        "github_url": "https://github.com/SWE-agent/Mini-SWE-Agent",
+        "script_text": "mini-swe-agent is a Python-based project that the 100 line ai agent that solves github issues or helps you in your command line. radically simple, no huge configs, no giant monorepo but scores 74 on swe-bench verified!. !WARNING you now ask What if our agent was 100x simpler, and still worked nearly as well? Widely adopted Used by Meta, NVIDIA, Essential AI, IBM, Nebius, Anyscale, Princeton University, Stanford University, and many more. Deployable Supports local environments, docker podman, singularity appta This project focuses on agent, agentic-ai, agentic-ai-cli, ai, ai-agent, providing developers with specialized tools and capabilities in these areas. Built with Python, it leverages the language's strengths to deliver reliable performance. Developers can integrate mini-swe-agent into their workflows to solve complex technical challenges more efficiently. mini-swe-agent is worth exploring for your next project."
     },
     {
-        "id": "xentixar_vexdocs",
-        "name": "vexdocs",
-        "github_url": "https://github.com/xentixar/vexdocs",
-        "script_text": "# Vexdocs Video Script\n\nVexdocs is a lightweight documentation tool built for speed and simplicity. It generates beautiful documentation sites with zero external dependencies, using a pure JavaScript markdown renderer that keeps performance tight.\n\nThe platform handles multi-version documentation seamlessly, letting developers maintain and switch between different API versions without friction. Built-in features include real-time search, responsive mobile-first design, keyboard shortcuts, and accessibility support out of the box.\n\nNo configuration needed\u2014drop markdown files into your docs folder, run the CLI, and your site builds instantly. Static site generation optimizes everything for CDN deployment.\n\nUse vexdocs when your team needs professional documentation without the overhead."
+        "id": "billlyzhaoyh_humanlayer_clone",
+        "name": "humanlayer-clone",
+        "github_url": "https://github.com/billlyzhaoyh/humanlayer-clone",
+        "script_text": "humanlayer-clone is a JavaScript-based project that cloning the core functionality from https github.com humanlayer humanlayer. A Claude Code plugin that provides a complete Research Plan Implement workflow with specialized sub-agents for codebase analysis. This plugin replicates the powerful workflow from the HumanLayer repository, enabling Deep Codebase Research Parallel sub-agent investigation with structured docume Built with JavaScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate humanlayer-clone into their workflows to solve complex technical challenges more efficiently. Check out humanlayer-clone if you're working in this space."
     },
     {
-        "id": "qqshi13_docsforge",
-        "name": "docsforge",
-        "github_url": "https://github.com/QQSHI13/docsforge",
-        "script_text": "# DocsForge Video Script\n\ndocsforge is a unified documentation platform that replaces MkDocs and Material for MkDocs with a single package and command. It combines the ProperDocs engine with an enhanced Material theme, delivering offline-first documentation generation with zero CDN dependencies.\n\nThe core engine includes 31 Markdown extensions, seven built-in plugins for search and blogging, plus native support for KaTeX math, Mermaid diagrams, and 14,000 icons. A VS Code extension enables live preview and one-click GitHub Pages deployment directly from your editor.\n\nUse docsforge when you need production-grade documentation infrastructure without external dependencies."
+        "id": "yologdev_yoyo_evolve",
+        "name": "yoyo-evolve",
+        "github_url": "https://github.com/yologdev/yoyo-evolve",
+        "script_text": "yoyo-evolve is a Rust-based project that a coding agent that evolves its own source, in public 200 lines of rust on day one, every commit since agent-written and tests-gated.. 200 lines of Rust. Zero human code. One rule evolve or die. yoyo reads its own source, picks what to improve, implements it, runs tests, and commits every few hours, on its own. 180 days later 158,000 lines, 5,400 tests, 94 source files. A free, open-source coding agent for your terminal. It n Built with Rust, it leverages the language's strengths to deliver reliable performance. Developers can integrate yoyo-evolve into their workflows to improve their testing strategies and code quality. Check out yoyo-evolve if you're working in this space."
     },
     {
-        "id": "tansuasici_docsync",
-        "name": "DocSync",
-        "github_url": "https://github.com/tansuasici/DocSync",
-        "script_text": "# DocSync - YouTube Script\n\nDocSync transforms GitHub markdown into framework-ready MDX, eliminating documentation duplication. Write once in standard GFM\u2014README files, docs folders\u2014and publish to Fumadocs, Docusaurus, Nextra, or Starlight without manual restructuring.\n\nThe tool handles conversion automatically: GitHub alerts become callout components, relative links transform into site URLs, and asset references pull from raw GitHub. Frontmatter generation extracts titles and descriptions from your source files, while navigation configs build from document ordering.\n\nConfiguration requires minimal setup through a single TypeScript file specifying source paths and target framework. DocSync solves the single critical problem: maintaining documentation across multiple platforms without duplicating content."
+        "id": "lirantal_automcp",
+        "name": "automcp",
+        "github_url": "https://github.com/lirantal/automcp",
+        "script_text": "automcp is a TypeScript-based project that automcp scaffolds your model context protocol config from package.json deps. AutoMCP detects your package manifest file and automatically adds relevant MCP (Model Context Protocol) servers to the coding agents it detects Auto-detects your coding agent (Cursor, VS Code, Claude Desktop) Scans your project dependencies from package.json Resolves each package to its GitHub This project focuses on agentic-ai, agents, ai, artificial-intelligence, claude-code, providing developers with specialized tools and capabilities in these areas. Built with TypeScript, it leverages the language's strengths to deliver reliable performance. Developers can integrate automcp into their workflows to solve complex technical challenges more efficiently. Check out automcp if you're working in this space."
     },
     {
-        "id": "lbliii_bengal",
-        "name": "bengal",
-        "github_url": "https://github.com/lbliii/bengal",
-        "script_text": "# Bengal: High-Performance Static Site Generator\n\nBengal is a Python-only static site generator built for Python 3.14's free-threading model. Every component\u2014markdown parsing, syntax highlighting, templating, and the dev server\u2014runs in pure Python with zero npm dependencies.\n\nThe architecture scales across CPU cores without GIL contention, delivering sub-second incremental rebuilds through content-addressed hashing. It generates AI-native outputs including llms.txt and per-page JSON, handles Jupyter notebooks and autodoc for APIs, and includes sitemap generation, RSS feeds, and link validation out of the box.\n\nWith four active contributors and steady momentum across recent pull requests and issues, Bengal serves documentation sites, blogs, knowledge bases, and marketing sites where developers need fast, debuggable builds entirely in Python."
+        "id": "emw3_mirofish",
+        "name": "mirofish",
+        "github_url": "https://github.com/emw3/mirofish",
+        "script_text": "mirofish is that a simple and universal swarm intelligence engine, predicting anything. . English MiroFish AI MiroFish MiroFish Developers can integrate mirofish into their workflows to solve complex technical challenges more efficiently. Check out mirofish if you're working in this space."
     }
 ]

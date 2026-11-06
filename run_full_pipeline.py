@@ -47,6 +47,11 @@ def main():
     print("🎬 OPENSOURCE SCRIBES - FULL PIPELINE")
     print("="*60)
     
+    from datetime import datetime
+    # Lock date for this pipeline run
+    batch_date = datetime.now().strftime("%m-%d")
+    os.environ["DELIVERY_DATE"] = batch_date
+    
     project_root = Path(__file__).parent
     
     # Step 1: Discovery
@@ -75,14 +80,21 @@ def main():
     ):
         print("Video pipeline failed")
         return
-    
+
+    # Step 4: Publish newsletter to mymcpshelf.com
+    run_step(
+        "STEP 4: Publish to mymcpshelf.com",
+        ["python", "services/mymcpshelf_publisher.py", batch_date],
+        cwd=project_root
+    )
+
     print("\n" + "="*60)
     print("🎉 FULL PIPELINE COMPLETE!")
     print("="*60)
     print("✅ Disscovered repos")
     print("✅ Generated scripts")  
     print("✅ Created videos (longform + shorts + deep dives)")
-    print("✅ Generated content (Medium + Reddit + Substack)")
+    print("✅ Generated content (Newsletter + Reddit + YouTube description)")
 
 if __name__ == "__main__":
     try:
